@@ -1,6 +1,6 @@
 # Webhook Relay
 
-[![CI](https://github.com/YOUR_OWNER/webhook-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_OWNER/webhook-relay/actions)
+[![CI](https://github.com/a3051388488/webhook-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/a3051388488/webhook-relay/actions)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
