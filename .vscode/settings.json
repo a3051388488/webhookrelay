@@ -1,0 +1,16 @@
+{
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+
+  // 关掉自动激活：本机 PowerShell 的执行策略会拦 Activate.ps1，
+  // 每次开终端都会刷一行红字。项目里所有命令都写成
+  // .\.venv\Scripts\python.exe -m xxx，不需要激活也能跑。
+  "python.terminal.activateEnvironment": false,
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.db": true
+  }
+}

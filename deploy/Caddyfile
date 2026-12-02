@@ -1,0 +1,16 @@
+{$DOMAIN:localhost} {
+	encode gzip
+
+	# 只转发到 api 容器，worker 不对外
+	reverse_proxy api:8000 {
+		# 后面有代理时，让 FastAPI 拿到真实客户端 IP（限流和日志都要用）
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	# 日志级别和信息量，出问题时先看这里
+	log {
+		output stdout
+		format console
+	}
+}

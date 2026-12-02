@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+.deps
+__pycache__
+*.py[cod]
+.pytest_cache
+.testtmp
+*.db
+.env
+tests
+docs
+scripts
+*.md
+pytest.ini

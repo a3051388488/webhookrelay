@@ -1,0 +1,69 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pytest：跑全部测试",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest", "-q"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "启动 API（热重载，不调试）",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DATABASE_URL": "sqlite:///./relay.db",
+          "ALLOW_PRIVATE_DESTINATIONS": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "启动 Worker（不调试）",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "app.worker"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "DATABASE_URL": "sqlite:///./relay.db" }
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "发一条测试 webhook",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "scripts/send_signed_webhook.py",
+        "--secret",
+        "${input:secret}",
+        "--idempotency-key",
+        "${input:idempotencyKey}"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "secret",
+      "type": "promptString",
+      "description": "接收端的 secret（在 /api/sources 里，或建接收端时返回的那个）"
+    },
+    {
+      "id": "idempotencyKey",
+      "type": "promptString",
+      "description": "幂等键，随便填一个，比如 evt_001（同一个键发两次会被判重）",
+      "default": "evt_001"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.venv/
+.deps/
+__pycache__/
+*.pyc
+.pytest_cache/
+.testtmp/
+pytest-cache-files-*/
+*.db
+*.db-wal
+*.db-shm
+*.db.bak-*
+.env
